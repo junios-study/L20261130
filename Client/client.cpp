@@ -1,6 +1,6 @@
 #include <iostream>
-
 #include "Packet.h"
+#include <Windows.h>
 
 #pragma comment(lib, "ws2_32")
 
@@ -41,8 +41,15 @@ int main()
 			MovePacket Data;
 			memcpy(&Data, &RecvData.Data, ntohs(RecvData.Length));
 
-			std::cout << ntohs(((MovePacket*)&RecvData.Data)->X) << std::endl;
-			std::cout << ntohs(((MovePacket*)&RecvData.Data)->Y) << std::endl;
+			COORD Location;
+			Location.X = ntohs(((MovePacket*)&RecvData.Data)->X);
+			Location.Y = ntohs(((MovePacket*)&RecvData.Data)->Y);
+			SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), Location);
+
+			std::cout << "P";
+
+			//std::cout << ntohs(((MovePacket*)&RecvData.Data)->X) << std::endl;
+			//std::cout << ntohs(((MovePacket*)&RecvData.Data)->Y) << std::endl;
 
 			//std::cout << ntohs(Data.X) << std::endl;
 			//std::cout << ntohs(Data.Y) << std::endl;

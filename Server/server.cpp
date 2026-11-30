@@ -1,4 +1,5 @@
 #include <iostream>
+#include <conio.h>
 #include "Packet.h"
 
 
@@ -29,7 +30,8 @@ int main()
 	memset(&ClientSocketAddr, 0, sizeof(ClientSocketAddr));
 	int ClientSockAddrLength = sizeof(ClientSocketAddr);
 	SOCKET ClientSocket = accept(ListenSocket, (sockaddr*)&ClientSocketAddr, &ClientSockAddrLength);
-
+	int X = 10;
+	int Y = 10;
 	while (1)
 	{
 		//serialize, flatbuffer, protobuffer
@@ -42,8 +44,27 @@ int main()
 
 		SendPacket.Code = MOVE;
 		MovePacket Data;
-		Data.SetPacket(35431, 48231);
 
+		int KeyCode = _getch();
+
+		if (KeyCode == 'w')
+		{
+			Y--;
+		}
+		if (KeyCode == 's')
+		{
+			Y++;
+		}
+		if (KeyCode == 'a')
+		{
+			X--;
+		}
+		if (KeyCode == 'd')
+		{
+			X++;
+		}
+
+		Data.SetPacket(X, Y);
 		
 
 		memcpy(&SendPacket.Data, &Data, sizeof(Data));
