@@ -32,11 +32,19 @@ int main()
 
 	while (1)
 	{
+		//serialize, flatbuffer, protobuffer
 		Packet SendPacket;
+
+		//char Buffer[1024];
+		//memcpy(&Buffer[0], 4, 2);
+		//memcpy(&Buffer[2], Code, 2);
+		//memcpy(&Buffer[5], Data, 4);
 
 		SendPacket.Code = MOVE;
 		MovePacket Data;
 		Data.SetPacket(35431, 48231);
+
+		
 
 		memcpy(&SendPacket.Data, &Data, sizeof(Data));
 		//Length Code  Data

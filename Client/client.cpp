@@ -41,8 +41,11 @@ int main()
 			MovePacket Data;
 			memcpy(&Data, &RecvData.Data, ntohs(RecvData.Length));
 
-			std::cout << ntohs(Data.X) << std::endl;
-			std::cout << ntohs(Data.Y) << std::endl;
+			std::cout << ntohs(((MovePacket*)&RecvData.Data)->X) << std::endl;
+			std::cout << ntohs(((MovePacket*)&RecvData.Data)->Y) << std::endl;
+
+			//std::cout << ntohs(Data.X) << std::endl;
+			//std::cout << ntohs(Data.Y) << std::endl;
 		}
 	}
 

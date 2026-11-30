@@ -8,6 +8,8 @@
 #define MOVE				1
 #define SPAWN				2
 #define DESTROY				3
+#define RPC					100
+#define REPLICATED			200
 
 struct PacketHeader
 {
