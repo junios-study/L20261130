@@ -21,6 +21,32 @@ int main()
 
 	connect(ServerSocket, (sockaddr*)&ServerSockAddr, sizeof(ServerSockAddr));
 
+	while (1)
+	{
+		//Length Code  Data
+		//[][]   [][]  [][][][]
+		//
+		Packet RecvData;
+		//Length
+		recv(ServerSocket, (char*)&RecvData.Length, 2, MSG_WAITALL);
+
+		//Code
+		recv(ServerSocket, (char*)&RecvData.Code, 2, MSG_WAITALL);
+
+		if (RecvData.Code == MOVE)
+		{
+			//Data
+			recv(ServerSocket, (char*)&RecvData.Data, ntohs(RecvData.Length), MSG_WAITALL);
+
+			MovePacket Data;
+			memcpy(&Data, &RecvData.Data, ntohs(RecvData.Length));
+
+			std::cout << ntohs(Data.X) << std::endl;
+			std::cout << ntohs(Data.Y) << std::endl;
+		}
+	}
+
+
 	shutdown(ServerSocket, SD_BOTH);
 
 	closesocket(ServerSocket);

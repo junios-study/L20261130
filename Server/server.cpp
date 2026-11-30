@@ -30,19 +30,22 @@ int main()
 	int ClientSockAddrLength = sizeof(ClientSocketAddr);
 	SOCKET ClientSocket = accept(ListenSocket, (sockaddr*)&ClientSocketAddr, &ClientSockAddrLength);
 
-	Packet SendPacket;
+	while (1)
+	{
+		Packet SendPacket;
 
-	SendPacket.Code = MOVE;
-	MovePacket Data;
-	Data.SetPacket(100, 200);
+		SendPacket.Code = MOVE;
+		MovePacket Data;
+		Data.SetPacket(35431, 48231);
 
-	memcpy(&SendPacket.Data, &Data, sizeof(Data));
-	//Length Code  Data
-	//[][]   [][]  [][][][]
-	//6       MOVE   X   Y
-	SendPacket.SetLength(sizeof(Data));
+		memcpy(&SendPacket.Data, &Data, sizeof(Data));
+		//Length Code  Data
+		//[][]   [][]  [][][][]
+		//6       MOVE   X   Y
+		SendPacket.SetLength(sizeof(Data));
 
-	send(ClientSocket, (char*)&SendPacket, sizeof(Data) + 4, 0);
+		send(ClientSocket, (char*)&SendPacket, sizeof(Data) + 4, 0);
+	}
 
 
 	shutdown(ClientSocket, SD_BOTH);

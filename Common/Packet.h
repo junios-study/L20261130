@@ -22,7 +22,7 @@ struct Packet : public PacketHeader
 
 	void SetLength(int NewLength)
 	{
-		Length = NewLength + 2;
+		Length = NewLength;
 		Length = htons(Length); //byteorder º¯°æ
 	}
 };
