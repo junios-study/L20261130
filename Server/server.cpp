@@ -1,12 +1,14 @@
-#define _WINSOCK_DEPRECATED_NO_WARNINGS
-
 #include <iostream>
-#include <WinSock2.h>
+#include "Packet.h"
+
 
 #pragma comment(lib, "ws2_32")
 
+
+
 int main()
 {
+
 	WSAData wsaData;
 	WSAStartup(MAKEWORD(2,2), &wsaData);
 
@@ -28,41 +30,19 @@ int main()
 	int ClientSockAddrLength = sizeof(ClientSocketAddr);
 	SOCKET ClientSocket = accept(ListenSocket, (sockaddr*)&ClientSocketAddr, &ClientSockAddrLength);
 
-	char Buffer[1024] = { "진영이는 언제 쏘나?" };
-	//네트워크 바로 나간다 X, Send Buffer로 복사함.
-	int SendBytes = send(ClientSocket, Buffer, (int)(strlen(Buffer) + 1), 0);
-	//if (SendBytes < strlen(Buffer))
-	//{
-	//}
-	if (SendBytes == 0) //close
-	{
-		closesocket(ClientSocket);
-		exit(-1);
-	}
-	else if (SendBytes < 0) //close, error
-	{
-		closesocket(ClientSocket);
-		exit(-1);
-	}
+	Packet SendPacket;
 
-	char Buffer2[1024] = { 0, };
-	int RecvBytes = recv(ClientSocket, Buffer2, sizeof(Buffer2), 0);
+	SendPacket.Code = MOVE;
+	MovePacket Data;
+	Data.SetPacket(100, 200);
 
-	//if (RecvBytes < strlen(Buffer))
-	//{
-	//}
-	if (RecvBytes == 0) //close
-	{
-		closesocket(ClientSocket);
-		exit(-1);
-	}
-	else if (RecvBytes < 0) //close, error
-	{
-		closesocket(ClientSocket);
-		exit(-1);
-	}
+	memcpy(&SendPacket.Data, &Data, sizeof(Data));
+	//Length Code  Data
+	//[][]   [][]  [][][][]
+	//6       MOVE   X   Y
+	SendPacket.SetLength(sizeof(Data));
 
-	std::cout << Buffer2 << std::endl;
+	send(ClientSocket, (char*)&SendPacket, sizeof(Data) + 4, 0);
 
 
 	shutdown(ClientSocket, SD_BOTH);
