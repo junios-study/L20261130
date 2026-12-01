@@ -64,11 +64,12 @@ int main() {
         char recvBuf[1024];
         recv(clientSocket, recvBuf, sizeof(recvBuf), 0);
 
+        std::cout << recvBuf << std::endl;
+
         // HTTP 응답 헤더 작성
         std::string header =
             "HTTP/1.1 200 OK\r\n"
-            "Content-Type: application/octet-stream\r\n"
-            "Content-Disposition: attachment; filename=\"" + DOWNLOAD_NAME + "\"\r\n"
+            "Content-Type: text/html\r\n"
             "Content-Length: " + std::to_string(fileSize) + "\r\n"
             "Connection: close\r\n\r\n";
 

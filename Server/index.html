@@ -1,0 +1,33 @@
+<html>
+<body>
+    <div id="message" style="font-size: 120px;">진영아 예약 했지?</div>
+    <img src="https://s.pstatic.net/static/newsstand/up/2025/0418/nsd182845526.png
+" />
+</body>
+<script>
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', 'http://localhost:8080?진영이바보=1', true);
+    xhr.responseType = 'json';
+
+    xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+            let message = document.getElementById("message");
+            message.innerHTML = '<div id="message" style="font-size: 120px; color: #FF0000;">너때문이야?</div>';
+            console.log(xhr.response);
+        } else {
+            console.error('응답 오류:', xhr.status);
+        }
+    };
+
+    xhr.onerror = function () {
+        console.error('네트워크 오류 발생');
+    };
+
+    const timerId = setTimeout(send, 2000);
+
+    function send() {
+        xhr.send();
+    }
+
+</script>
+</html>
