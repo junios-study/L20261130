@@ -11,7 +11,7 @@
 
 int main() {
     // 1. 설정값 (전송할 파일 경로와 이름 지정)
-    const int PORT = 8080;
+    const int PORT = 80;
     const std::string FILE_PATH = "index.html";       // 실제 서버에 있는 파일 경로
 
     // 2. 전송할 파일 미리 읽어두기 (바이너리 모드)
@@ -75,7 +75,7 @@ int main() {
         // HTTP 응답 헤더 작성
         std::string header =
             "HTTP/1.1 200 OK\r\n"
-            "Content-Type: text/html\r\n"
+            "Content-Type: text/html charset=utf-8\r\n"
             "Content-Length: " + std::to_string(fileSize) + "\r\n"
             "Connection: close\r\n\r\n";
 
